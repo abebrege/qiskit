@@ -565,13 +565,12 @@ class OptimizationPassManager(PassManagerStagePlugin):
                     Optimize1qGatesDecomposition(
                         basis=pass_manager_config.basis_gates, target=pass_manager_config.target
                     ),
-                    CommutativeCancellation(
-                        target=pass_manager_config.target,
+                    CommutativeOptimization(
                         approximation_degree=(
                             pass_manager_config.approximation_degree
                             if pass_manager_config.approximation_degree is not None
                             else 1.0
-                        ),
+                        )
                     ),
                     ContractIdleWiresInControlFlow(),
                 ]
@@ -591,13 +590,12 @@ class OptimizationPassManager(PassManagerStagePlugin):
                     Optimize1qGatesDecomposition(
                         basis=pass_manager_config.basis_gates, target=pass_manager_config.target
                     ),
-                    CommutativeCancellation(
-                        target=pass_manager_config.target,
+                    CommutativeOptimization(
                         approximation_degree=(
                             pass_manager_config.approximation_degree
                             if pass_manager_config.approximation_degree is not None
                             else 1.0
-                        ),
+                        )
                     ),
                     ContractIdleWiresInControlFlow(),
                 ]
